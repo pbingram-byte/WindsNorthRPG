@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="A living campaign-world role-playing game."><link rel="manifest" href="./manifest.webmanifest"><title>Legends of the Realm</title>
+<link rel="stylesheet" href="./css/game.css"></head><body>
+<div id="app">
+  <div id="hud">
+    <span class="who" id="hudName">—</span>
+    <div class="bar" id="hpBar"><i></i><b></b></div>
+    <div class="bar mp" id="mpBar"><i></i><b></b></div>
+    <span id="hudGold">0g</span>
+    <span id="hudStatus"></span>
+    <span id="hudPlace"></span>
+  </div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="vignette"></div>
+    <div id="sensoryControls"><button id="audioToggle" aria-label="Mute sound">🔊</button><button id="uxToggle" aria-label="Toggle compact interface">◫</button></div><div id="worldBadge"><span id="worldSeason">Living World</span><b id="worldDay">Day 1</b></div>
+    <div id="quickbar"><button id="bQuickSpell" aria-label="Open spells">✦<small>Cast</small></button><button id="bQuickAct" aria-label="Interact with current tile">◎<small>Act</small></button></div>
+    <div id="banner"><span id="bannerText"></span><button id="bannerCancel">✕ Cancel</button></div>
+    <div id="log" role="log" aria-live="polite"></div>
+    <div id="dpad">
+      <button data-d="-1,-1">↖</button><button data-d="0,-1">↑</button><button data-d="1,-1">↗</button>
+      <button data-d="-1,0">←</button><button class="c" data-d="0,0">·</button><button data-d="1,0">→</button>
+      <button data-d="-1,1">↙</button><button data-d="0,1">↓</button><button data-d="1,1">↘</button>
+    </div>
+  </div>
+  <div id="btnbar">
+    <button id="bMenu">☰</button>
+    <button id="bInv">🎒 Gear</button>
+    <button id="bSpell">✦ Spells</button>
+    <button id="bChar">◈ Hero</button>
+    <button id="bMap">🗺 Map</button>
+    <button id="bWait">⏳ Wait</button>
+    <button id="bPad">⌖ Pad</button>
+  </div>
+</div>
+
+<div class="overlay" id="panel"><div class="sheet">
+  <header><h2 id="panelTitle">Panel</h2><button id="panelClose">✕</button></header>
+  <div class="tabs hidden" id="panelTabs"></div>
+  <div class="body" id="panelBody"></div>
+</div></div>
+
+<div id="title"><div class="card">
+  
+  <h1 class="legacy-title">Legends of the Realm</h1><div class="edition-mark legacy-title">A LIVING CAMPAIGN WORLD</div>
+  <div class="sub legacy-title">A persistent world of cultures, elemental magic, roads, factions and emerging aether craft</div>
+  <div id="titleMain">
+    <label for="tName">Your name</label>
+    <input id="tName" maxlength="16" placeholder="Wanderer" autocomplete="off">
+    <label for="tSeed">World seed (optional)</label>
+    <input id="tSeed" maxlength="24" placeholder="random" autocomplete="off">
+    <label>Attributes — points left: <span id="ptsLeft">10</span></label>
+    <div id="statAlloc"></div>
+    <button class="primary go" id="tStart">⚔ Begin the Saga</button>
+    <button class="go hidden" id="tLoad">↻ Continue saved journey</button>
+    <div class="note" style="margin-top:14px">Turn-based. Tap a tile to move or attack; tap yourself to pick up,
+    enter, or descend. Everything advances only when you act. Your journey autosaves on this device.</div>
+  </div>
+</div></div>
+
+<script src="./js/foundation.js"></script>
+<script src="./js/core.js"></script>
+<script src="./js/world.js"></script>
+<script src="./js/realm.js"></script>
+<script src="./js/partner.js"></script>
+<script>document.getElementById('audioToggle').onclick=()=>AudioEngine.toggle();document.getElementById('uxToggle').onclick=()=>document.body.classList.toggle('compact-ui');if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+</body></html>
