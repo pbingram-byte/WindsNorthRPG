@@ -1,0 +1,9 @@
+{
+  "name": "Legends of the Realm",
+  "short_name": "Realm",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07101a",
+  "theme_color": "#0b1220",
+  "description": "A living campaign-world role-playing game."
+}
